@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    /* ── Mapped Colors (Now available as bg-brand-red, text-brand-red, etc.) ── */
+    --color-brand-red: #dc2626;
+    --color-brand-red-dark: #b91c1c;
+    --color-brand-red-light: #fee2e2;
+
+    --color-status-live: #16a34a;
+    --color-status-live-bg: #f0fdf4;
+    --color-status-ending: #d97706;
+    --color-status-ending-bg: #fffbeb;
+    --color-status-closed: #6b7280;
+    --color-status-closed-bg: #f9fafb;
+    --color-status-drawn: #7c3aed;
+    --color-status-drawn-bg: #f5f3ff;
+
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    body {
+        font-family: var(--font-sans);
+        background-color: #f9fafb;
+        color: #111827;
+    }
+
+    h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
+        @apply font-extrabold tracking-tight text-slate-900 leading-tight;
+    }
+
+    h1, .h1 {
+        @apply text-3xl md:text-5xl lg:text-6xl mb-4 uppercase tracking-tighter;
+    }
+
+    h2, .h2 {
+        @apply text-2xl md:text-4xl mb-6;
+    }
+
+    h3, .h3 {
+        @apply text-xl md:text-2xl mb-3;
+    }
+
+    h4, .h4 {
+        @apply text-lg md:text-xl font-bold;
+    }
+
+    p {
+        @apply text-base md:text-lg text-gray-600 leading-relaxed mb-4 font-normal;
+    }
+
+    * {
+        @apply duration-500;
+    }
+
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-red text-white text-sm font-medium transition hover:bg-brand-red-dark;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 text-sm font-medium transition hover:bg-gray-50;
+    }
+
+    .comp-card {
+        @apply bg-white rounded-xl border border-gray-200 overflow-hidden transition-all hover:shadow-lg hover:-translate-y-0.5;
+    }
+
+    .input {
+        @apply w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-brand-red transition;
+    }
+
+    .badge-live {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-status-live-bg text-status-live;
+    }
+
+    .page-title {
+        @apply text-3xl font-semibold tracking-tight text-gray-900;
+    }
+
+    .heading-brand {
+        @apply text-brand-red uppercase italic;
+    }
+
+    .heading-white {
+        @apply text-white;
+    }
+}
